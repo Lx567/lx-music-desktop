@@ -123,9 +123,13 @@ defineExpose({
   // padding: 10px;
   margin-bottom: 20px;
   cursor: pointer;
-  transition: opacity @transition-normal;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity @transition-normal;
   &:hover {
-    opacity: .7;
+    opacity: .88;
+    transform: translateY(-2px);
+    .image {
+      box-shadow: 0 10px 24px rgba(0,0,0,.3);
+    }
   }
 }
 .image {
@@ -134,12 +138,13 @@ defineExpose({
   display: flex;
   background-position: center;
   background-size: cover;
-  border-radius: 4px;
+  border-radius: 12px;
   overflow: hidden;
-  opacity: .9;
+  opacity: 1;
   aspect-ratio: 1 / 1;
 
-  box-shadow: 0 0 2px 0 rgba(0,0,0,.2);
+  box-shadow: 0 4px 12px rgba(0,0,0,.22);
+  transition: box-shadow 0.25s ease;
 }
 .img {
   width: 100%;

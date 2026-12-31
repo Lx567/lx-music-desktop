@@ -1,3 +1,4 @@
+import { sendDesktopLyricInfo } from '@lyric/core/mainWindowChannel'
 import { ref, onMounted, onBeforeUnmount, watch, nextTick } from '@common/utils/vueTools'
 import { scrollXRTo } from '@common/utils/renderer'
 import { lyric } from '@lyric/store/lyric'
@@ -28,6 +29,10 @@ export default (isComputeWidth) => {
 
   let msDownX = 0
   let msDownScrollX = 0
+  let clickStartX = 0
+  let clickStartY = 0
+  let clickStartTime = 0
+  let hasDragged = false
   let timeout = null
   let cancelScrollFn
   let dom_lines
@@ -69,6 +74,10 @@ export default (isComputeWidth) => {
   }
 
   const handleLyricDown = (target, x, y) => {
+    clickStartX = x
+    clickStartY = y
+    clickStartTime = Date.now()
+    hasDragged = false
     if (target.classList.contains('font-lrc') ||
         target.parentNode.classList.contains('font-lrc') ||
         target.classList.contains('extended') ||
@@ -107,6 +116,7 @@ export default (isComputeWidth) => {
   }
 
   const handleMove = (x, y) => {
+    if (Math.abs(x - clickStartX) > 6 || Math.abs(y - clickStartY) > 6) hasDragged = true
     if (isMsDown.value) {
       isStopScroll ||= true
       if (cancelScrollFn) {

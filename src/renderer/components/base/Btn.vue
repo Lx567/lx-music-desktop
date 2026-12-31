@@ -35,12 +35,13 @@ export default {
   border: none;
   border-radius: @form-radius;
   cursor: pointer;
-  padding: 8px 15px;
+  padding: 8px 16px;
   color: var(--color-button-font);
   outline: none;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
   background-color: var(--color-button-background);
-  font-size: 14px;
+  font-size: 13.5px;
+  font-weight: 500;
   &[disabled] {
     opacity: .4;
     cursor: default;
@@ -50,17 +51,19 @@ export default {
     background-color: transparent;
   }
 
-  &:hover {
+  &:hover:not([disabled]) {
     background-color: var(--color-button-background-hover);
   }
-  &:active {
+  &:active:not([disabled]) {
     background-color: var(--color-button-background-active);
+    transform: scale(0.97);
   }
 }
 
 .min {
-  padding: 3px 8px;
+  padding: 4px 10px;
   font-size: 12px;
+  border-radius: 6px;
 }
 
 </style>

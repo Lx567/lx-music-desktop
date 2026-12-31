@@ -6,6 +6,7 @@ import { qualityList, userApi } from '@renderer/store'
 import { appSetting } from '@renderer/store/setting'
 import { dialog } from '@renderer/plugins/Dialog'
 import { setUserApi } from '@renderer/core/apiSource'
+import { getUserApiSyncConfig, syncUserApisFromUrl } from '@renderer/core/userApiSync'
 
 const sendUserApiRequest: typeof sendUserApiRequestRemote = async(data) => {
   let stop: () => void
@@ -180,6 +181,15 @@ export default () => {
       //   if (api) apiSource.value = api.id
       // }
       userApi.list = list
+      const syncCfg = getUserApiSyncConfig()
+      if (syncCfg.autoSync && syncCfg.url) {
+        void syncUserApisFromUrl(syncCfg.url, {
+          removeMissing: syncCfg.removeMissing,
+          autoSync: syncCfg.autoSync,
+        }).catch(err => {
+          console.warn('[userApiSync] auto sync failed:', err?.message ?? err)
+        })
+      }
     }).catch(err => {
       console.log(err)
     })

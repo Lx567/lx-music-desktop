@@ -9,7 +9,7 @@ const getGzipFiles = async() => {
   // for (const name of names) {
   //   if (name.endsWith('.node')) await fs.promises.unlink(path.join(libDir, name))
   // }
-  return names.filter((name) => name.endsWith('.gz'))
+  return names.filter(name => name.endsWith('.gz'))
 }
 
 const unzip = async(filePath) => {
@@ -18,20 +18,23 @@ const unzip = async(filePath) => {
   await fs.promises.mkdir(targetDir)
   await tar.x({
     file: filePath,
-    strip: 0,
+    strip: 1,
     C: targetDir,
   })
   return targetDir
 }
 
-const files = ['better_sqlite3']
+const files = [
+  'qrc_decode',
+  'better_sqlite3',
+]
 const moveFile = async(filePath) => {
-  const name = `${path.basename(filePath).split('_v')[0].replace('_', '-')}`
+  const name = 'electron-' + path.basename(filePath).split('-electron-')[1]
   for (const fileName of files) {
-    // if (fileName == 'better_sqlite3' && !name.includes('linux')) continue
+    if (fileName == 'better_sqlite3' && !name.includes('linux')) continue
     const targetPath = path.join(libDir, `${fileName}_${name}.node`)
     if (fs.existsSync(targetPath)) await fs.promises.unlink(targetPath)
-    await fs.promises.rename(path.join(filePath, `${fileName}.node`), targetPath)
+    await fs.promises.rename(path.join(filePath, 'Release', fileName + '.node'), targetPath)
   }
   await fs.promises.rm(filePath, { recursive: true })
 }
@@ -47,3 +50,4 @@ const run = async() => {
 }
 
 run()
+

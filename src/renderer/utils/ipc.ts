@@ -694,6 +694,17 @@ export const maxWindow = () => {
   rendererSend(WIN_MAIN_RENDERER_EVENT_NAME.max)
 }
 
+export const getIsMaximized = async(): Promise<boolean> => {
+  return rendererInvoke<boolean>(WIN_MAIN_RENDERER_EVENT_NAME.is_maximized)
+}
+
+export const onMaximizeChange = (listener: LX.IpcRendererEventListenerParams<boolean>): RemoveListener => {
+  rendererOn(WIN_MAIN_RENDERER_EVENT_NAME.maximize_change, listener)
+  return () => {
+    rendererOff(WIN_MAIN_RENDERER_EVENT_NAME.maximize_change, listener)
+  }
+}
+
 /**
  * 最小化、最大化窗口切换
  */

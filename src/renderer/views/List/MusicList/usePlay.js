@@ -11,10 +11,10 @@ export default ({ props, selectedList, list, removeAllSelect }) => {
 
   const handlePlayMusicLater = (index, single) => {
     if (selectedList.value.length && !single) {
-      addTempPlayList(selectedList.value.map(s => ({ listId: props.listId, musicInfo: s })))
+      addTempPlayList(selectedList.value.map(s => ({ listId: props.listId, musicInfo: s, isTop: true })))
       removeAllSelect()
     } else {
-      addTempPlayList([{ listId: props.listId, musicInfo: list.value[index] }])
+      addTempPlayList([{ listId: props.listId, musicInfo: list.value[index], isTop: true }])
     }
   }
 

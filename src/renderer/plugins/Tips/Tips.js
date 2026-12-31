@@ -15,7 +15,7 @@ const clearAutoCloseTimer = instance => {
 }
 
 export default ({ position, message, autoCloseTime } = {}, props) => {
-  if (!position) return
+  if (!position || !message || !String(message).trim()) return
   let app = createApp(Tips, {
     afterLeave() {
       app.unmount()

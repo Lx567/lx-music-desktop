@@ -10,6 +10,7 @@ import { onBeforeUnmount } from '@common/utils/vueTools'
 import { appSetting } from '@renderer/store/setting'
 import { playMusicInfo } from '@renderer/store/player/state'
 import { initDislikeInfo, registerRemoteDislikeAction } from '@renderer/core/dislikeList'
+import { getListCloudConfig, syncPlayListFromCloud } from '@renderer/core/listCloudSync'
 
 const initPrevPlayInfo = async() => {
   const info = await getPlayInfo()
@@ -56,5 +57,11 @@ export default () => {
     await initPrevPlayInfo().catch(err => {
       log.error(err)
     }) // 初始化上次的歌曲播放信息
+    const listCloudCfg = getListCloudConfig()
+    if (listCloudCfg.autoSync && listCloudCfg.url) {
+      void syncPlayListFromCloud(false).catch(err => {
+        console.warn('[listCloudSync] auto sync failed:', err?.message ?? err)
+      })
+    }
   }
 }

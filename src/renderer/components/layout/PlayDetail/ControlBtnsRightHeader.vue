@@ -12,6 +12,9 @@ div(:class="$style.header")
         use(xlink:href="#icon-window-minimize-2")
 
     //- button(type="button" :class="$style.max" @click="max")
+    button(type="button" :class="$style.max" :aria-label="$t('max')" ignore-tip :title="$t('max')" @click="maxWindow")
+      svg(:class="$style.controBtnIcon" version="1.1" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" height="50%" viewBox="0 0 24 24" space="preserve")
+        use(xlink:href="#icon-window-maximize")
     button(type="button" :class="$style.close" :aria-label="$t('close')" ignore-tip :title="$t('close')" @click="closeWindow")
       svg(:class="$style.controBtnIcon" version="1.1" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" height="60%" viewBox="0 0 24 24" space="preserve")
         use(xlink:href="#icon-window-close-2")
@@ -22,7 +25,7 @@ div(:class="$style.header")
 import { onMounted, onBeforeUnmount, ref, useCssModule } from '@common/utils/vueTools'
 import { isFullscreen } from '@renderer/store'
 import { setShowPlayerDetail } from '@renderer/store/player/action'
-import { closeWindow, minWindow, setFullScreen } from '@renderer/utils/ipc'
+import { closeWindow, maxWindow, minWindow, setFullScreen } from '@renderer/utils/ipc'
 
 const dom_btns = ref()
 const cssModule = useCssModule()
@@ -84,7 +87,7 @@ const fullscreenExit = () => {
     -webkit-app-region: no-drag;
     align-self: flex-start;
     .controBtn {
-      .close, .min {
+      .close, .min, .max {
         display: none;
       }
       .fullscreenExit {
@@ -125,17 +128,28 @@ const fullscreenExit = () => {
   }
 
   .controBtn {
-    right: 0;
+    right: 16px;
+    top: 12px;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 999px;
+    background-color: rgba(128, 128, 128, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
     button {
-      width: 46px;
-      height: 30px;
+      width: 30px;
+      height: 28px;
+      border-radius: 999px;
       color: var(--color-font-label);
-      transition: background-color 0.2s ease-in-out;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 
       &.hover {
-        background-color: var(--color-button-background-hover);
+        color: var(--color-font);
+        background-color: rgba(128, 128, 128, 0.24);
+        transform: scale(1.06);
 
         &.close {
+          color: #fff;
           background-color: var(--color-btn-close);
         }
       }

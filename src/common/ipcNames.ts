@@ -47,6 +47,8 @@ const modules = {
     close: 'close',
     min: 'min',
     max: 'max',
+    maximize_change: 'maximize_change',
+    is_maximized: 'is_maximized',
     fullscreen: 'fullscreen',
     set_app_name: 'set_app_name',
     clear_cache: 'clear_cache',
@@ -78,6 +80,10 @@ const modules = {
 
     restart_window: 'restart_window',
 
+    // lang_s2t: 'lang_s2t',
+
+    handle_kw_decode_lyric: 'handle_kw_decode_lyric',
+    handle_tx_decode_lyric: 'handle_tx_decode_lyric',
     get_lyric_info: 'get_lyric_info',
     set_lyric_info: 'set_lyric_info',
     set_config: 'set_config',

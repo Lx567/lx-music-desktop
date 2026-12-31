@@ -84,33 +84,33 @@ export default {
 @import '@renderer/assets/styles/layout.less';
 
 .list {
-  font-size: 12px;
+  font-size: 12.5px;
   position: absolute;
   opacity: 0;
-  transform: scale(0);
+  transform: scale(0.92);
   transform-origin: 0 0 0;
-  transition: .14s ease;
+  transition: .16s cubic-bezier(0.22, 1, 0.36, 1);
   transition-property: transform, opacity;
-  border-radius: @radius-border;
+  border-radius: 12px;
+  padding: 5px;
   background-color: var(--color-content-background);
-  box-shadow: 0 1px 8px 0 rgba(0,0,0,.2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .32), 0 4px 10px rgba(0, 0, 0, .14);
   z-index: 10;
   overflow: hidden;
-  // will-change: transform;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
 }
 .listItem {
   cursor: pointer;
-  min-width: 96px;
-  line-height: 34px;
-  // color: var(--color-button-font);
-  padding: 0 10px;
+  min-width: 104px;
+  line-height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
   text-align: center;
   outline: none;
-  transition: @transition-normal;
-  transition-property: background-color, opacity;
+  transition: background-color 0.16s ease, opacity 0.16s ease;
   box-sizing: border-box;
   .mixin-ellipsis-1();
-  // background-color: var(--color-primary-light-600-alpha-800);
 
   &:hover {
     background-color: var(--color-primary-background-hover);

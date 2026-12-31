@@ -146,6 +146,15 @@
       <g id="icon-window-hide" fill="currentColor">
         <path d="M29.994,10.183L15.363,24.812L0.733,10.184c-0.977-0.978-0.977-2.561,0-3.536c0.977-0.977,2.559-0.976,3.536,0l11.095,11.093L26.461,6.647c0.977-0.976,2.559-0.976,3.535,0C30.971,7.624,30.971,9.206,29.994,10.183z" />
       </g>
+            <g id="icon-window-maximize" fill="currentColor">
+        <path d="M4,4H20V20H4V4M6,6V18H18V6H6Z" />
+      </g>
+      <g id="icon-playlist" fill="currentColor">
+        <path d="M15,6H3V8H15V6M15,10H3V12H15V10M3,16H11V14H3V16M17,6V14.18C16.69,14.07 16.35,14 16,14A3,3 0 0,0 13,17A3,3 0 0,0 16,20A3,3 0 0,0 19,17V8H22V6H17Z" />
+      </g>
+      <g id="icon-play-next" fill="currentColor">
+        <path d="M16 18h2V6h-2v12zm-10 0l8.5-6L6 6v12z" />
+      </g>
       <g id="icon-window-minimize" fill="currentColor">
         <path d="M20,14H4V10H20" />
       </g>

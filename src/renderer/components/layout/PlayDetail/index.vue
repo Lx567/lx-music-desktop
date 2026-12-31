@@ -2,6 +2,7 @@
 transition(enter-active-class="animated slideInRight" leave-active-class="animated slideOutDown" @after-enter="handleAfterEnter" @after-leave="handleAfterLeave")
   div(v-if="isShowPlayerDetail" :class="[$style.container, { fullscreen: isFullscreen }]" @contextmenu="handleContextMenu")
     div(:class="$style.bg")
+    div(v-if="ambientStyle" :class="$style.ambientBg" :style="ambientStyle")
     //- div(:class="$style.bg" :style="bgStyle")
     //- div(:class="$style.bg2")
     ControlBtnsLeftHeader(v-if="appSetting['common.controlBtnPosition'] == 'left'")
@@ -10,11 +11,15 @@ transition(enter-active-class="animated slideInRight" leave-active-class="animat
       div.left(:class="$style.left")
         //- div(:class="$style.info")
         div(:class="$style.info")
-          img(v-if="musicInfo.pic" :class="$style.img" :src="musicInfo.pic")
+          div(:class="[$style.artworkWrap, { [$style.playing]: isPlay }]")
+            img(v-if="musicInfo.pic" :class="$style.img" :src="musicInfo.pic")
+            div(v-else :class="$style.emptyArt")
+              svg(version="1.1" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" width="42%" viewBox="0 0 24 24" space="preserve")
+                use(xlink:href="#icon-music")
           div.description(:class="['scroll', $style.description]")
-            p {{ $t('player__music_name') }}{{ musicInfo.name }}
-            p {{ $t('player__music_singer') }}{{ musicInfo.singer }}
-            p(v-if="musicInfo.album") {{ $t('player__music_album') }}{{ musicInfo.album }}
+            p(:class="$style.songTitle" :title="musicInfo.name") {{ musicInfo.name }}
+            p(:class="$style.songArtist" :title="musicInfo.singer") {{ musicInfo.singer }}
+            p(v-if="musicInfo.album" :class="$style.songAlbum" :title="musicInfo.album") {{ musicInfo.album }}
 
       transition(enter-active-class="animated fadeIn" leave-active-class="animated fadeOut")
         LyricPlayer(v-if="visibled")
@@ -27,9 +32,10 @@ transition(enter-active-class="animated slideInRight" leave-active-class="animat
 
 
 <script>
-import { ref, watch } from '@common/utils/vueTools'
+import { computed, ref, watch } from '@common/utils/vueTools'
 import { isFullscreen } from '@renderer/store'
 import {
+  isPlay,
   isShowPlayerDetail,
   isShowPlayComment,
   musicInfo,
@@ -98,9 +104,17 @@ export default {
     })
 
 
+    const ambientStyle = computed(() => {
+      return musicInfo.pic
+        ? { backgroundImage: `url(${JSON.stringify(musicInfo.pic)})` }
+        : null
+    })
+
     return {
       appSetting,
       playMusicInfo,
+      isPlay,
+      ambientStyle,
       isShowPlayerDetail,
       isShowPlayComment,
       musicInfo,
@@ -190,7 +204,25 @@ export default {
     background-color: var(--color-main-background);
   }
 }
-// .bg2 {
+.ambientBg {
+  position: absolute;
+  left: 38%;
+  top: 38%;
+  width: 24%;
+  height: 24%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: blur(22px) saturate(160%);
+  transform: scale(5.4) translateZ(0);
+  transform-origin: center center;
+  opacity: .22;
+  z-index: -1;
+  pointer-events: none;
+  will-change: opacity;
+  contain: layout style paint;
+  transition: opacity .5s ease;
+}
 //   position: absolute;
 //   width: 100%;
 //   height: 100%;
@@ -230,11 +262,12 @@ export default {
   }
 }
 .left {
-  flex: 0 0 40%;
+  flex: 0 0 42%;
   display: flex;
   flex-flow: column nowrap;
   align-items: center;
-  padding: 13px;
+  justify-content: center;
+  padding: 12px 24px 20px;
   overflow: hidden;
   transition: flex-basis @transition-normal;
 }
@@ -242,27 +275,77 @@ export default {
 .info {
   display: flex;
   flex-flow: column nowrap;
-  justify-content: flex-start;
-  max-width: 300px;
+  justify-content: center;
+  width: min(330px, 100%);
+  max-width: 330px;
   min-height: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+}
+.artworkWrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 62vh;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: rgba(128, 128, 128, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
+  transform: scale(0.94);
+  transition: transform .55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .55s ease;
+
+  &.playing {
+    transform: scale(1);
+    box-shadow: 0 26px 64px rgba(0, 0, 0, .44), 0 6px 18px rgba(0, 0, 0, .22);
+  }
 }
 .img {
-  max-width: 100%;
-  max-height: 80%;
-  min-width: 100%;
-  box-shadow: 0 0 6px var(--color-primary-alpha-500);
-  border-radius: 6px;
-  opacity: .8;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.emptyArt {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-font-label);
+  opacity: .35;
+  svg {
+    fill: currentColor;
+  }
 }
 .description {
-  max-width: 300px;
-  margin-top: 15px;
-  padding-bottom: 15px;
+  width: 100%;
+  max-width: 330px;
+  margin-top: 20px;
+  padding-bottom: 10px;
   min-height: 0;
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 5px;
   p {
-    line-height: 1.5;
-    font-size: 14px;
+    margin: 0;
+    line-height: 1.38;
     overflow-wrap: break-word;
+  }
+  .songTitle {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--color-font);
+  }
+  .songArtist {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-font);
+    opacity: .74;
+  }
+  .songAlbum {
+    font-size: 13px;
+    color: var(--color-font-label);
+    opacity: .62;
   }
 }
 

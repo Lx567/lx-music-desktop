@@ -42,13 +42,16 @@ import NavBar from './NavBar.vue'
 .logo {
   box-sizing: border-box;
   padding: 0 13%;
-  height: 50px;
+  height: 54px;
   color: var(--color-nav-font);
-  opacity: .8;
+  opacity: .9;
   flex: none;
   text-align: center;
-  line-height: 50px;
-  font-weight: bold;
+  line-height: 54px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
   // -webkit-app-region: no-drag;
 }
 

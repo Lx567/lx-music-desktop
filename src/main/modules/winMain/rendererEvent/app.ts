@@ -6,6 +6,7 @@ import { WIN_MAIN_RENDERER_EVENT_NAME } from '@common/ipcNames'
 import {
   minimize,
   maximize,
+  isMaximized,
   closeWindow,
   showWindow,
   setFullScreen,
@@ -49,6 +50,9 @@ export default () => {
   })
   mainOn(WIN_MAIN_RENDERER_EVENT_NAME.max, () => {
     maximize()
+  })
+  mainHandle<boolean>(WIN_MAIN_RENDERER_EVENT_NAME.is_maximized, async() => {
+    return isMaximized()
   })
   mainOn(WIN_MAIN_RENDERER_EVENT_NAME.focus, () => {
     showWindow()
@@ -135,6 +139,10 @@ export default () => {
 
 export const sendFocus = () => {
   sendEvent(WIN_MAIN_RENDERER_EVENT_NAME.focus)
+}
+
+export const sendMaximizeChange = (isMaximized: boolean) => {
+  sendEvent(WIN_MAIN_RENDERER_EVENT_NAME.maximize_change, isMaximized)
 }
 
 export const sendTaskbarButtonClick = (action: LX.Player.StatusButtonActions, data?: unknown) => {

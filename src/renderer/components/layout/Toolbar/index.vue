@@ -23,7 +23,8 @@ import SearchInput from './SearchInput.vue'
   height: @height-toolbar;
   align-items: center;
   justify-content: space-between;
-  padding-left: 15px;
+  padding: 0 16px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.1);
   -webkit-app-region: drag;
   z-index: 2;
 

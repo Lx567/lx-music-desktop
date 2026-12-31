@@ -61,9 +61,7 @@ export const pause = () => {
 }
 
 export const stop = () => {
-  lrc.setLyric('')
-  // setLines([])
-  setText('', 0)
+  lrc.pause()
 }
 
 export const setVertical = (isVertical: boolean) => {

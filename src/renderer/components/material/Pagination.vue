@@ -111,38 +111,36 @@ export default {
 
 .pagination {
   display: inline-block;
-  background-color: var(--color-button-background);
-  // border-top-left-radius: 8px;
-  border-radius: @radius-border;
+  background-color: rgba(128, 128, 128, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3px;
+  border-radius: 999px;
   ul {
     display: flex;
     flex-flow: row nowrap;
-    // border: .0625rem solid @theme_color2;
-    // border-radius: .3125rem;
+    gap: 2px;
     li {
-      // margin-right: @padding;
-      // color: var(--color-button-font);
-      // border: .0625rem solid @theme_line;
-      // border-radius: .3125rem;
-      transition: 0.4s ease;
+      transition: 0.25s ease;
       transition-property: all;
       line-height: 1.2;
       display: flex;
-      // border-right: none;
       svg {
         height: 1em;
       }
       span,
       button {
         display: block;
-        padding: 7px 12px;
+        padding: 6px 12px;
+        border-radius: 999px;
         line-height: 1.2;
         color: var(--color-button-font);
         font-size: 13px;
+        font-variant-numeric: tabular-nums;
       }
       &.active {
         span {
           background-color: var(--color-button-background-selected);
+          font-weight: 600;
         }
       }
       button {
@@ -150,12 +148,13 @@ export default {
         border: none;
         cursor: pointer;
         outline: none;
-        transition: background-color .3s ease;
+        transition: background-color .2s ease, transform .15s ease;
         &:hover {
           background-color: var(--color-button-background-hover);
         }
         &:active {
           background-color: var(--color-button-background-active);
+          transform: scale(0.95);
         }
       }
       &.disabled {
@@ -165,17 +164,13 @@ export default {
       }
       &:first-child {
         span, button {
-          border-top-left-radius: @radius-border;
-          border-bottom-left-radius: @radius-border;
+          border-radius: 999px;
         }
-        // border-right: .0625rem solid @theme_line;
       }
       &:last-child {
         span, button {
-          border-top-right-radius: @radius-border;
-          border-bottom-right-radius: @radius-border;
+          border-radius: 999px;
         }
-        // border-right: .0625rem solid @theme_line;
       }
       &:first-child, &:last-child, &.first, &.last {
         span,

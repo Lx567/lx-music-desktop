@@ -1,3 +1,4 @@
+import { togglePlay } from '@renderer/core/player'
 import Lyric from '@common/utils/lyric-font-player'
 import { getAnalyser, getCurrentTime as getPlayerCurrentTime } from '@renderer/plugins/player'
 import { lyric, setLines, setOffset, setTempOffset, setText } from '@renderer/store/player/lyric'
@@ -63,6 +64,9 @@ const handleDesktopLyricMessage = (action: LX.DesktopLyric.WinMainActions) => {
           played_time: getCurrentTime(),
         },
       })
+      break
+    case 'toggle_play':
+      togglePlay()
       break
     case 'get_status':
       sendDesktopLyricInfo({

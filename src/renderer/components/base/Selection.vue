@@ -180,24 +180,27 @@ export default {
   left: 0;
   width: 100%;
   background-color: var(--color-content-background);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 4px;
+  box-sizing: border-box;
   opacity: 0;
   transform: scaleY(0) translateY(0);
   transform-origin: 0 (@selection-height / 2) 0;
-  transition: .25s ease;
+  transition: .2s cubic-bezier(0.22, 1, 0.36, 1);
   transition-property: transform, opacity;
   z-index: 10;
-  border-radius: @form-radius;
-  box-shadow: 0 0 4px rgba(0, 0, 0, .15);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
   overflow: auto;
-  max-height: 200px;
+  max-height: 220px;
 }
 .listItem {
   cursor: pointer;
   padding: 0 10px;
   line-height: @selection-height;
-  // color: var(--color-button-font);
+  border-radius: 7px;
   outline: none;
-  transition: background-color @transition-normal;
+  transition: background-color 0.16s ease;
   background-color: transparent;
   box-sizing: border-box;
   .mixin-ellipsis-1();
@@ -209,7 +212,8 @@ export default {
     background-color: var(--color-button-background-active);
   }
   &.active {
-    color: var(--color-button-font);
+    color: var(--color-primary);
+    font-weight: 600;
   }
 }
 

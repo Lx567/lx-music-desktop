@@ -203,27 +203,30 @@ export default {
 
 .container {
   position: relative;
-  width: 35%;
-  height: @height-toolbar * 0.52;
+  width: 36%;
+  height: 32px;
   -webkit-app-region: no-drag;
 }
 
 .search {
   position: absolute;
   width: 100%;
-  border-radius: @form-radius;
-  transition: box-shadow .4s ease, background-color @transition-normal;
+  border-radius: 999px;
+  transition: box-shadow .25s ease, background-color .25s ease, border-radius .25s ease;
   display: flex;
   flex-flow: column nowrap;
-  background-color: var(--color-primary-light-300-alpha-700);
+  background-color: rgba(128, 128, 128, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
 
   &.active {
-    background-color: var(--color-primary-light-600-alpha-100);
-    box-shadow: 0 1px 5px 0 rgba(0,0,0,.2);
+    border-radius: 14px;
+    background-color: var(--color-content-background);
+    border-color: var(--color-primary-alpha-600);
+    box-shadow: 0 0 0 3px var(--color-primary-alpha-900), 0 12px 32px rgba(0, 0, 0, .26);
     .form {
       input {
         border-bottom-left-radius: 0;
-
       }
       button {
         border-bottom-right-radius: 0;
@@ -232,77 +235,74 @@ export default {
   }
   .form {
     display: flex;
-    height: @height-toolbar * 0.52;
+    align-items: center;
+    height: 32px;
+    padding-left: 8px;
     position: relative;
     input {
       flex: auto;
-      // border: 1px solid;
-      border-top-left-radius: 3px;
-      border-bottom-left-radius: 3px;
+      border-top-left-radius: 999px;
+      border-bottom-left-radius: 999px;
       background-color: transparent;
-      // border-bottom: 2px solid var(--color-primary);
-      // border-color: var(--color-primary);
       border: none;
       min-width: 0;
-
       outline: none;
-      // height: @height-toolbar * .7;
-      padding: 0 5px;
+      padding: 0 6px;
       overflow: hidden;
-      font-size: 13.5px;
-      line-height: @height-toolbar * 0.52 + 5px;
+      font-size: 13px;
+      line-height: 32px;
       &::placeholder {
-        color: var(--color-button-font);
-        font-size: .98em;
+        color: var(--color-font-label);
+        font-size: .95em;
       }
     }
     button {
       flex: none;
       border: none;
-      // background-color: @color-search-form-background;
       background-color: transparent;
       outline: none;
       cursor: pointer;
-      height: 100%;
-      padding: 6px 7px;
-      color: var(--color-button-font);
-      transition: background-color .2s ease;
-
-      &:last-child {
-        border-top-right-radius: 3px;
-        border-bottom-right-radius: 3px;
-      }
+      height: 26px;
+      width: 28px;
+      margin-right: 4px;
+      border-radius: 50%;
+      padding: 6px;
+      color: var(--color-font-label);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color .2s ease, color .2s ease;
 
       &:hover {
-        background-color: var(--color-button-background-hover);
+        color: var(--color-font);
+        background-color: rgba(128, 128, 128, 0.18);
       }
       &:active {
-        background-color: var(--color-button-background-active);
+        background-color: rgba(128, 128, 128, 0.26);
       }
     }
   }
   .list {
-    // background-color: @color-search-form-background;
     font-size: 13px;
-    transition: .3s ease;
+    transition: .25s ease;
     height: 0;
     transition-property: height;
     overflow: hidden;
+    ul {
+      padding: 4px 6px 6px;
+    }
     li {
       cursor: pointer;
-      padding: 8px 5px;
-      transition: background-color .2s ease;
+      padding: 7px 10px;
+      border-radius: 8px;
+      transition: background-color .18s ease;
       line-height: 1.3;
       span {
         .mixin-ellipsis-2();
       }
 
       &.select {
-        background-color: var(--color-primary-dark-100-alpha-700);
-      }
-      &:last-child {
-        border-bottom-left-radius: 3px;
-        border-bottom-right-radius: 3px;
+        background-color: var(--color-primary-alpha-850);
       }
     }
   }

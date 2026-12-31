@@ -8,6 +8,7 @@ import {
   isShowPlayerDetail,
   isShowPlayComment,
   isShowLrcSelectContent,
+  isShowPlayQueue,
   playInfo,
   playMusicInfo,
   playedList,

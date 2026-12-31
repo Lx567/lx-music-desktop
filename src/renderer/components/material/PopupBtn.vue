@@ -8,10 +8,19 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from '@common/utils/vueTools'
+import { ref, watch } from '@common/utils/vueTools'
+
+const emit = defineEmits<{
+  (e: 'show'): void
+  (e: 'hide'): void
+}>()
 
 const visible = ref(false)
 const dom_btn = ref<HTMLElement | null>(null)
+
+watch(visible, (val) => {
+  emit(val ? 'show' : 'hide')
+})
 
 const handleShowPopup = (evt: MouseEvent) => {
   if (visible.value) {
@@ -60,7 +69,9 @@ defineExpose({
 @import '@renderer/assets/styles/layout.less';
 .content {
   position: relative;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 </style>

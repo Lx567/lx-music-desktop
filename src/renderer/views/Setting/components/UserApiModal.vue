@@ -22,28 +22,27 @@ material-modal(:show="modelValue" bg-close teleport="#view" @close="handleClose"
         | {{ $t('user_api__readme') }}
         span.hover.underline(aria-label="https://lxmusic.toside.cn/desktop/custom-source" @click="handleOpenUrl('https://lyswhut.github.io/lx-music-doc/desktop/custom-source')") FAQ
       p {{ $t('user_api__note') }}
+      p(:class="$style.syncHint") {{ $t('user_api_sync__hint') }}
     div(:class="$style.footer")
-      base-btn(:class="$style.footerBtn" @click="isShowOnlineImportModal = true") {{ $t('user_api__btn_import_online') }}
-      base-btn(:class="$style.footerBtn" @click="handleImport") {{ $t('user_api__btn_import') }}
-      //- base-btn(:class="$style.footerBtn" @click="handleExport") {{ $t('user_api__btn_export') }}
-    UserApiOnlineImportModal(v-model:show="isShowOnlineImportModal" @import="importUserApi")
+      base-btn(:class="$style.footerBtn" :disabled="syncing" @click="handleQuickSync" @contextmenu.prevent="isShowSyncModal = true") {{ syncing ? $t('user_api_sync__loading') : $t('user_api_sync__btn') }}
+    UserApiSyncModal(v-model:show="isShowSyncModal")
 </template>
 
 <script>
-import { importUserApi, removeUserApi, showSelectDialog, setAllowShowUserApiUpdateAlert } from '@renderer/utils/ipc'
-import { readFile } from '@common/utils/nodejs'
+import { removeUserApi, setAllowShowUserApiUpdateAlert } from '@renderer/utils/ipc'
 import { openUrl } from '@common/utils/electron'
 import apiSourceInfo from '@renderer/utils/musicSdk/api-source-info'
 import { userApi } from '@renderer/store'
 import { appSetting, updateSetting } from '@renderer/store/setting'
 import { computed, ref } from '@common/utils/vueTools'
 import { dialog } from '@renderer/plugins/Dialog'
+import { syncUserApisFromUrl } from '@renderer/core/userApiSync'
 
-import UserApiOnlineImportModal from './UserApiOnlineImportModal.vue'
+import UserApiSyncModal from './UserApiSyncModal.vue'
 
 export default {
   components: {
-    UserApiOnlineImportModal,
+    UserApiSyncModal,
   },
   props: {
     modelValue: {
@@ -53,45 +52,31 @@ export default {
   },
   emits: ['update:modelValue'],
   setup() {
-    const isShowOnlineImportModal = ref(false)
+    const isShowSyncModal = ref(false)
+    const syncing = ref(false)
     const apiList = computed(() => userApi.list)
 
     return {
       userApi,
       apiList,
       appSetting,
-      isShowOnlineImportModal,
+      isShowSyncModal,
+      syncing,
     }
   },
   methods: {
-    async importUserApi(script) {
-      return importUserApi(script).then(({ apiList }) => {
-        userApi.list = apiList
-      }).catch((err) => {
-        void dialog(this.$t('user_api_import__failed', { message: err.message }))
-      })
-    },
-    handleImport() {
-      if (this.userApi.list.length > 20) {
-        this.$dialog({
-          message: this.$t('user_api__max_tip'),
-          confirmButtonText: this.$t('ok'),
-        })
-        return
+    async handleQuickSync() {
+      if (this.syncing) return
+      this.syncing = true
+      try {
+        const res = await syncUserApisFromUrl()
+        const summary = this.$t('user_api_sync__result', res)
+        void dialog(res.errors.length ? `${summary}\n\n${res.errors.join('\n')}` : summary)
+      } catch (err) {
+        void dialog(this.$t('user_api_sync__failed', { message: err?.message ?? String(err) }))
+      } finally {
+        this.syncing = false
       }
-      void showSelectDialog({
-        title: this.$t('user_api__import_file'),
-        properties: ['openFile'],
-        filters: [
-          { name: 'LX API File', extensions: ['js'] },
-          { name: 'All Files', extensions: ['*'] },
-        ],
-      }).then(async result => {
-        if (result.canceled) return
-        return readFile(result.filePaths[0]).then(async data => {
-          return this.importUserApi(data.toString())
-        })
-      })
     },
     handleExport() {
 
@@ -245,6 +230,10 @@ export default {
 }
 .ruleLink {
   .mixin-ellipsis-1();
+}
+.syncHint {
+  color: var(--color-font-label);
+  font-size: 11px;
 }
 
 </style>

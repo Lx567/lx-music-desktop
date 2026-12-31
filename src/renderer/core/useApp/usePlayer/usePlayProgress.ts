@@ -1,3 +1,4 @@
+import { autoSwitchSourceOrNext } from '@renderer/core/music/autoSourceSwitch'
 import { onBeforeUnmount, watch } from '@common/utils/vueTools'
 import { formatPlayTime2, getRandom } from '@common/utils/common'
 import { throttle } from '@common/utils'
@@ -88,7 +89,13 @@ export default () => {
   }
 
   const handleLoadeddata = () => {
-    setMaxplayTime(getDuration())
+    const duration = getDuration()
+    setMaxplayTime(duration)
+    if (duration > 0 && duration < 30 && playMusicInfo.musicInfo) {
+      console.warn('Audio duration < 30s, auto switching source...')
+      void autoSwitchSourceOrNext(playMusicInfo.musicInfo)
+      return
+    }
 
     if (playMusicInfo.musicInfo && 'source' in playMusicInfo.musicInfo && !playMusicInfo.musicInfo.interval) {
       // console.log(formatPlayTime2(playProgress.maxPlayTime))

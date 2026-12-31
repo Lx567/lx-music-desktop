@@ -197,17 +197,19 @@ export default {
 @import '@renderer/assets/styles/layout.less';
 
 .right {
-  flex: 0 0 60%;
+  flex: 0 0 58%;
   // padding: 0 30px;
   position: relative;
   transition: flex-basis @transition-normal;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 .lyric {
   text-align: center;
   height: 100%;
   overflow: hidden;
   font-size: var(--playDetail-lrc-font-size, 16px);
-  -webkit-mask-image: linear-gradient(transparent 0%, #fff 20%,  #fff 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(transparent 0%, #fff 18%, #fff 82%, transparent 100%);
   cursor: grab;
   &.draging {
     cursor: grabbing;
@@ -217,16 +219,21 @@ export default {
       color: var(--color-450);
     }
     .line-content {
-      line-height: 1.2;
-      padding: calc(var(--playDetail-lrc-font-size, 16px) / 2) 1px;
+      line-height: 1.3;
+      padding: calc(var(--playDetail-lrc-font-size, 16px) / 1.8) 4px;
       overflow-wrap: break-word;
       color: var(--color-450);
-      transition: @transition-normal;
-      transition-property: padding;
+      opacity: .68;
+      transition: padding @transition-normal, opacity .4s cubic-bezier(0.22, 1, 0.36, 1), transform .4s cubic-bezier(0.22, 1, 0.36, 1);
+
+      &.active, &.played {
+        opacity: 1;
+      }
 
       .extended {
-        font-size: 0.8em;
-        margin-top: 5px;
+        font-size: 0.78em;
+        margin-top: 6px;
+        opacity: .85;
       }
       &.line-mode {
         .font-lrc {

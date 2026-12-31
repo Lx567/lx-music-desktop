@@ -1,3 +1,4 @@
+import { autoSwitchSourceOrNext } from '@renderer/core/music/autoSourceSwitch'
 import { onBeforeUnmount } from '@common/utils/vueTools'
 import { useI18n } from '@renderer/plugins/i18n'
 import { musicInfo, playMusicInfo } from '@renderer/store/player/state'
@@ -24,13 +25,11 @@ export default () => {
       }
 
       // 如果加载超时，则尝试刷新URL
-      if (prevTimeoutId == musicInfo.id) {
-        prevTimeoutId = null
-        void playNext(true)
-      } else {
-        prevTimeoutId = musicInfo.id
-        if (playMusicInfo.musicInfo) setMusicUrl(playMusicInfo.musicInfo, true)
-      }
+      if (playMusicInfo.musicInfo) {
+          void autoSwitchSourceOrNext(playMusicInfo.musicInfo)
+        } else {
+          void playNext(true)
+        }
     }, 25000)
   }
   const clearLoadingTimeout = () => {
@@ -86,22 +85,16 @@ export default () => {
     clearLoadingTimeout()
     if (window.lx.isPlayedStop) return
     if (!isEmpty()) setStop()
-    if (playMusicInfo.musicInfo && errCode !== 1 && retryNum < 2) { // 若音频URL无效则尝试刷新2次URL
-      // console.log(this.retryNum)
+    if (playMusicInfo.musicInfo && errCode !== 1 && retryNum < 1) {
       retryNum++
       setMusicUrl(playMusicInfo.musicInfo, true)
-      setAllStatus(t('player__refresh_url'))
       return
     }
 
-    if (appSetting['player.autoSkipOnError']) {
-      if (document.hidden) {
-        console.warn('error skip to next')
-        void playNext(true)
-      } else {
-        setAllStatus(t('player__error'))
-        setTimeout(addDelayNextTimeout)
-      }
+    if (playMusicInfo.musicInfo) {
+      void autoSwitchSourceOrNext(playMusicInfo.musicInfo)
+    } else {
+      void playNext(true)
     }
   }
 

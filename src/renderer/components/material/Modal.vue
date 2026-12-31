@@ -241,40 +241,23 @@ export default {
 .modal {
   width: 100%;
   height: 100%;
-  // background-color: rgba(0, 0, 0, .2);
-  // background-color: rgba(255, 255, 255, .6);
-  // background-color: var(--color-primary-light-600-alpha-900);
-  // backdrop-filter: blur(4px);
-  // backdrop-filter: grayscale(70%);
+  background-color: rgba(0, 0, 0, .24);
   display: grid;
   align-items: center;
   justify-items: center;
-  // will-change: transform;
 
   &.filter {
-    backdrop-filter: grayscale(70%);
+    background-color: rgba(0, 0, 0, .38);
   }
-
-  // &:before {
-  //   .mixin-after();
-  //   position: absolute;
-  //   left: 0;
-  //   top: 0;
-  //   width: 100%;
-  //   height: 100%;
-  //   background-color: var(--color-000);
-  //   opacity: .6;
-  // }
 }
 
 .content {
   position: relative;
-  border-radius: 4px;
-  box-shadow: 0 0 4px rgba(0, 0, 0, .25);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .42), 0 4px 16px rgba(0, 0, 0, .18);
   overflow: hidden;
-  // max-height: 80%;
-  // max-width: 76%;
-  min-width: 220px;
+  min-width: 240px;
   position: relative;
   display: flex;
   flex-flow: column nowrap;
@@ -284,31 +267,40 @@ export default {
 
 .header {
   flex: none;
-  background-color: var(--color-primary-light-100-alpha-100);
+  background-color: transparent;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  height: 18px;
+  padding: 8px 10px 2px;
+  height: 30px;
 
   button {
     border: none;
     cursor: pointer;
-    padding: 4px 7px;
-    background-color: transparent;
-    color: var(--color-primary-dark-500-alpha-500);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(128, 128, 128, 0.16);
+    color: var(--color-font-label);
     outline: none;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     line-height: 0;
 
     svg {
-      height: .7em;
+      height: .75em;
     }
 
     &:hover {
-      background-color: var(--color-primary-dark-100-alpha-600);
+      color: var(--color-font);
+      background-color: rgba(128, 128, 128, 0.28);
+      transform: scale(1.06);
     }
     &:active {
-      background-color: var(--color-primary-dark-200-alpha-600);
+      transform: scale(0.94);
     }
   }
 }

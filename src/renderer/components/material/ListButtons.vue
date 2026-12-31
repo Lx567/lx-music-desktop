@@ -1,8 +1,13 @@
 <template>
   <div :class="$style.btns">
-    <button v-if="playBtn" type="button" :aria-label="$t('list__play')" @contextmenu.capture.stop @click.stop="handleClick('play')">
+        <button v-if="playBtn" type="button" :aria-label="$t('list__play')" @contextmenu.capture.stop @click.stop="handleClick('play')">
       <svg v-once version="1.1" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" height="100%" viewBox="0 0 287.386 287.386" space="preserve">
         <use xlink:href="#icon-testPlay" />
+      </svg>
+    </button>
+    <button v-if="playLaterBtn" type="button" :aria-label="$t('list__play_later')" ignore-tip :title="$t('list__play_later')" @contextmenu.capture.stop @click.stop="handleClick('playLater')">
+      <svg v-once version="1.1" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" height="100%" viewBox="0 0 24 24" space="preserve">
+        <use xlink:href="#icon-play-next" />
       </svg>
     </button>
     <button v-if="listAddBtn" type="button" :aria-label="$t('list__add_to')" @contextmenu.capture.stop @click.stop="handleClick('listAdd')">
@@ -65,6 +70,10 @@ export default {
       default: false,
     },
     downloadBtn: {
+      type: Boolean,
+      default: true,
+    },
+    playLaterBtn: {
       type: Boolean,
       default: true,
     },

@@ -238,6 +238,9 @@ export default {
         case 'play':
           void handlePlayMusic(index, true)
           break
+        case 'playLater':
+          handlePlayMusicLater(index, true)
+          break
         case 'search':
           handleSearch(index)
           break

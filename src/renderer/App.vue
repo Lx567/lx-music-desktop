@@ -13,6 +13,14 @@
     <layout-sync-mode-modal />
     <layout-sync-auth-code-modal />
     <layout-play-detail />
+    <div v-if="!isFullscreen && !isMaximized" class="win-resize-handle win-resize-top" @mousedown="handleStartResize('top', $event)" />
+    <div v-if="!isFullscreen && !isMaximized" class="win-resize-handle win-resize-bottom" @mousedown="handleStartResize('bottom', $event)" />
+    <div v-if="!isFullscreen && !isMaximized" class="win-resize-handle win-resize-left" @mousedown="handleStartResize('left', $event)" />
+    <div v-if="!isFullscreen && !isMaximized" class="win-resize-handle win-resize-right" @mousedown="handleStartResize('right', $event)" />
+    <div v-if="!isFullscreen && !isMaximized" class="win-resize-handle win-resize-top-left" @mousedown="handleStartResize('top-left', $event)" />
+    <div v-if="!isFullscreen && !isMaximized" class="win-resize-handle win-resize-top-right" @mousedown="handleStartResize('top-right', $event)" />
+    <div v-if="!isFullscreen && !isMaximized" class="win-resize-handle win-resize-bottom-left" @mousedown="handleStartResize('bottom-left', $event)" />
+    <div v-if="!isFullscreen && !isMaximized" class="win-resize-handle win-resize-bottom-right" @mousedown="handleStartResize('bottom-right', $event)" />
   </div>
 </template>
 
@@ -21,8 +29,42 @@ import { onMounted } from '@common/utils/vueTools'
 // import BubbleCursor from '@common/utils/effects/cursor-effects/bubbleCursor'
 // import '@common/utils/effects/snow.min'
 import useApp from '@renderer/core/useApp'
+import { setWindowSize } from '@renderer/utils/ipc'
+import { isFullscreen, isMaximized } from '@renderer/store'
 
 useApp()
+
+const handleStartResize = (direction, event) => {
+  event.preventDefault()
+  event.stopPropagation()
+  const startX = event.screenX
+  const startY = event.screenY
+  const startWidth = window.outerWidth
+  const startHeight = window.outerHeight
+
+  const onMouseMove = (e) => {
+    const deltaX = e.screenX - startX
+    const deltaY = e.screenY - startY
+    let newWidth = startWidth
+    let newHeight = startHeight
+
+    if (direction.includes('right')) newWidth = Math.max(600, startWidth + deltaX)
+    if (direction.includes('left')) newWidth = Math.max(600, startWidth - deltaX)
+    if (direction.includes('bottom')) newHeight = Math.max(400, startHeight + deltaY)
+    if (direction.includes('top')) newHeight = Math.max(400, startHeight - deltaY)
+
+    setWindowSize(newWidth, newHeight)
+  }
+
+  const onMouseUp = () => {
+    window.removeEventListener('mousemove', onMouseMove)
+    window.removeEventListener('mouseup', onMouseUp)
+  }
+
+  window.addEventListener('mousemove', onMouseMove)
+  window.addEventListener('mouseup', onMouseUp)
+}
+
 
 onMounted(() => {
   document.getElementById('root').style.display = 'block'
@@ -56,6 +98,8 @@ html, body {
 body {
   user-select: none;
   height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 #root {
   height: 100%;
@@ -77,33 +121,19 @@ body {
 .transparent {
   background: transparent;
   padding: @shadow-app;
-  // #waiting-mask {
-  //   border-radius: @radius-border;
-  //   left: @shadow-app;
-  //   right: @shadow-app;
-  //   top: @shadow-app;
-  //   bottom: @shadow-app;
-  // }
   #body {
-    border-radius: @radius-border;
+    border-radius: 14px;
   }
   #root {
-    box-shadow: 0 0 @shadow-app rgba(0, 0, 0, 0.5);
-    border-radius: @radius-border;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
   }
-  // #container {
-    // border-radius: @radius-border;
-    // background-color: transparent;
-  // }
 }
 .disableTransparent {
   background-color: var(--color-content-background);
 
-  &.linux #body {
-    border: 1px solid var(--color-primary-light-500);
-  }
-  &.windows:not(.windows-11, .fullscreen) #body {
-    border-top: 1px solid #aaa;
+  #body {
+    border: 1Px solid var(--color-primary-light-500);
   }
 
   #right {
@@ -115,9 +145,31 @@ body {
   //   margin-right: 5Px;
   // }
 }
+.maximized {
+  padding: 0 !important;
+  #body {
+    border-radius: 0;
+  }
+  #root {
+    box-shadow: none;
+    border-radius: 0;
+  }
+  #right {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+}
 .fullscreen {
+  padding: 0 !important;
   background-color: var(--color-content-background);
 
+  #body {
+    border-radius: 0;
+  }
+  #root {
+    box-shadow: none;
+    border-radius: 0;
+  }
   #right {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
@@ -134,6 +186,7 @@ body {
 #left {
   flex: none;
   width: @width-app-left;
+  border-right: 1px solid rgba(128, 128, 128, 0.14);
 }
 #right {
   flex: auto;
@@ -142,10 +195,10 @@ body {
   transition: background-color @transition-normal;
   background-color: var(--color-main-background);
 
-  border-top-left-radius: @radius-border;
-  border-bottom-left-radius: @radius-border;
+  border-top-left-radius: 14px;
+  border-bottom-left-radius: 14px;
   overflow: hidden;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: -2px 0 16px rgba(0, 0, 0, 0.12);
 }
 #toolbar, #player {
   flex: none;
@@ -167,5 +220,17 @@ body {
   opacity: .2;
 }
 
+.win-resize-handle {
+  position: fixed;
+  z-index: 99999;
+  -webkit-app-region: no-drag;
+}
+.win-resize-top { top: 0; left: 12px; right: 12px; height: 6px; cursor: ns-resize; }
+.win-resize-bottom { bottom: 0; left: 12px; right: 12px; height: 6px; cursor: ns-resize; }
+.win-resize-left { left: 0; top: 12px; bottom: 12px; width: 6px; cursor: ew-resize; }
+.win-resize-right { right: 0; top: 12px; bottom: 12px; width: 6px; cursor: ew-resize; }
+.win-resize-top-left { top: 0; left: 0; width: 14px; height: 14px; cursor: nwse-resize; }
+.win-resize-top-right { top: 0; right: 0; width: 14px; height: 14px; cursor: nesw-resize; }
+.win-resize-bottom-left { bottom: 0; left: 0; width: 14px; height: 14px; cursor: nesw-resize; }
+.win-resize-bottom-right { bottom: 0; right: 0; width: 14px; height: 14px; cursor: nwse-resize; }
 </style>
-

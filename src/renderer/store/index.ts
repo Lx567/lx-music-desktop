@@ -147,8 +147,9 @@ export const isShowChangeLog = ref(false)
 
 
 export const isFullscreen = ref(false)
-watch(isFullscreen, isFullscreen => {
-  window.lx.rootOffset = window.dt || isFullscreen ? 0 : 8
+export const isMaximized = ref(false)
+watch([isFullscreen, isMaximized], ([fullscreen, maximized]) => {
+  window.lx.rootOffset = window.dt || fullscreen || maximized ? 0 : 10
 }, { immediate: true })
 
 export const themeShouldUseDarkColors = ref(window.shouldUseDarkColors)

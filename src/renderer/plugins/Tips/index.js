@@ -22,7 +22,7 @@ const getTips = el =>
 
 const showTips = debounce(event => {
   if (isDraging) return
-  let msg = getTips(event.target)?.trim()
+  let msg = getTips(event.target)?.trim()?.trim()
   if (!msg) return
   prevTips = msg
   instance = tips({

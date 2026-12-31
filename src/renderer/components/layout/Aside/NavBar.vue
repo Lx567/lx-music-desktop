@@ -133,72 +133,45 @@ export default {
 }
 .link {
   position: absolute;
-  left: 0%;
-  top: 0%;
-  width: 100%;
-  height: 100%;
-  // left: 15%;
-  // top: 15%;
-  // width: 70%;
-  // height: 70%;
-  // display: block;
+  left: 11%;
+  top: 4px;
+  width: 78%;
+  height: calc(100% - 8px);
   box-sizing: border-box;
-  // text-decoration: none;
-  // border-radius: 20%;
-
-  // padding: 18px 3px;
-  // margin: 5px 0;
-  // border-left: 5px solid transparent;
-  transition: @transition-fast;
-  transition-property: background-color, opacity;
+  border-radius: 12px;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, box-shadow 0.2s ease;
   color: var(--color-nav-font);
+  opacity: .72;
   cursor: pointer;
-  // font-size: 11.5px;
   text-align: center;
   outline: none;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  // border-radius: @radius-border;
   .mixin-ellipsis-1();
-  &:before {
-    .mixin-after();
-    left: 0;
-    top: 0;
-    width: 3px;
-    height: 100%;
-    background-color: var(--color-primary-dark-200-alpha-700);
-    border-radius: 4px;
-    transform: translateX(-100%);
-    transition: transform @transition-fast;
-  }
 
   &.active {
-    // border-left-color: @color-theme-active;
-    background-color: var(--color-primary-light-300-alpha-700);
-
-    &:before {
-      transform: translateX(0);
-    }
+    opacity: 1;
+    color: var(--color-primary);
+    background-color: var(--color-primary-alpha-850);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 
     &:hover {
-      background-color: var(--color-primary-light-300-alpha-800);
+      background-color: var(--color-primary-alpha-800);
     }
   }
-
 
   &:hover {
     color: var(--color-nav-font);
+    opacity: .96;
 
     &:not(.active) {
-      opacity: .8;
-      background-color: var(--color-primary-light-400-alpha-700);
+      background-color: rgba(128, 128, 128, 0.16);
+      transform: scale(1.04);
     }
   }
-  &:active:not(.active) {
-    opacity: .6;
-    background-color: var(--color-primary-light-300-alpha-600);
+  &:active {
+    transform: scale(0.95);
   }
 }
 

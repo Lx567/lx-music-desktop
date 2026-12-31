@@ -399,6 +399,7 @@ svg {
 
 button, input, textarea, a {
   color: var(--color-font);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
 }
 
 input, textarea {
@@ -427,24 +428,21 @@ input, textarea {
   &::-webkit-scrollbar {
     width: 6px;
     height: 6px;
-    background-color: rgba(0, 0, 0, 0);
+    background-color: transparent;
   }
   &::-webkit-scrollbar-track {
-    background-color: var(--color-primary-light-100-alpha-800);
-    border-radius: 3px;
-    // background-color: rgba(0, 0, 0, 0.1);
+    background-color: transparent;
+    border-radius: 999px;
   }
   &::-webkit-scrollbar-thumb {
-    border-radius: 3px;
-    background-color: var(--color-primary-alpha-600);
-    // background-color: rgba(0, 0, 0, 0.2);
-    transition: background-color 0.4s ease;
+    border-radius: 999px;
+    background-color: rgba(128, 128, 128, 0.28);
+    transition: background-color 0.25s ease;
   }
   &::-webkit-scrollbar-thumb:hover {
-    border-radius: 3px;
+    border-radius: 999px;
     background-color: var(--color-primary-alpha-400);
-    // background-color: rgba(0, 0, 0, 0.4);
-    transition: background-color 0.4s ease;
+    transition: background-color 0.25s ease;
   }
 }
 
@@ -490,19 +488,14 @@ table {
     display: flex;
     flex-flow: row nowrap;
     align-items: center;
-    // border-top: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 10px;
     transition: 0.2s ease;
     transition-property: background-color, color;
-    // border-bottom: 1px solid @color-theme_2-line;
     box-sizing: border-box;
-    font-size: 12px;
+    font-size: 12.5px;
 
     &:hover {
       background-color: var(--color-primary-background-hover);
-
-      // .list-item-cell-action {
-      //   display: block;
-      // }
     }
     &.active {
       background-color: var(--color-primary-background-active);
@@ -515,9 +508,8 @@ table {
     }
     .list-item-cell {
       flex: none;
-      padding: 0 6px;
+      padding: 0 8px;
       position: relative;
-      // transition:  0.3s cubic-bezier(0.4, 0, 0.2, 1);
       line-height: 16px;
       vertical-align: middle;
       box-sizing: border-box;
@@ -533,6 +525,7 @@ table {
         padding-left: 3px;
         padding-right: 3px;
         font-size: 11px;
+        font-variant-numeric: tabular-nums;
         color: var(--color-font-label);
       }
 

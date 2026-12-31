@@ -157,9 +157,9 @@ export default {
   flex-flow: row nowrap;
   align-items: center;
   contain: strict;
-  padding: 8px 6px 6px;
+  padding: 10px 14px 8px;
   z-index: 2;
-  // box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgba(128, 128, 128, 0.14);
   * {
     box-sizing: border-box;
   }
@@ -171,7 +171,7 @@ export default {
     width: 100%;
     height: 100%;
     background-color: var(--color-main-background);
-    opacity: .9;
+    opacity: .94;
     z-index: -1;
   }
 }
@@ -181,50 +181,39 @@ export default {
   left: 0;
   width: 100%;
   padding-bottom: 6px;
-  // height: 15px;
   .progressBar {
-    height: 2px;
-    border-radius: 0;
+    height: 3px;
+    border-radius: 999px;
   }
 }
 
 .picContent {
   height: 100%;
   aspect-ratio: 1 / 1;
-
-  // color: var(--color-primary);
-  // transition: @transition-normal;
-  // transition-property: color;
   flex: none;
   opacity: 1;
-  transition: opacity @transition-fast;
-  // transition-property: opacity;
+  transition: opacity @transition-fast, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   justify-content: center;
-  // align-items: center;
   cursor: pointer;
 
   &:hover {
-    opacity: .8;
+    opacity: .92;
+    transform: scale(1.04);
   }
 
-  // svg {
-  //   fill: currentColor;
-  // }
   img {
-    box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
     max-width: 100%;
     max-height: 100%;
     transition: @transition-normal;
-    transition-property: border-color;
-    // border-radius: 50%;
-    border-radius: @radius-border;
-    // border: 2px solid @color-theme_2-background_1;
+    transition-property: border-color, box-shadow;
+    border-radius: 10px;
   }
 
   .emptyPic {
     background-color: var(--color-primary-light-900-alpha-200);
-    border-radius: @radius-border;
+    border-radius: 10px;
     width: 100%;
     height: 100%;
     display: flex;
@@ -233,7 +222,7 @@ export default {
     color: var(--color-primary-light-400-alpha-200);
     user-select: none;
     font-size: 20px;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
 
     span {
       padding-left: 3px;
@@ -281,29 +270,44 @@ export default {
   flex-flow: row nowrap;
   align-items: center;
   padding-left: 10px;
-  padding-right: 15px;
-  gap: 18px;
+  padding-right: 10px;
+  gap: 8px;
 }
 
 .playBtn {
   flex: none;
-  height: 52%;
-  // margin-top: -2px;
-  transition: @transition-fast;
-  transition-property: color, opacity;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   color: var(--color-button-font);
-  opacity: 1;
+  opacity: .88;
   cursor: pointer;
+
+  &:nth-child(2) {
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+    background-color: rgba(128, 128, 128, 0.16);
+    opacity: 1;
+  }
 
   svg {
     fill: currentColor;
     filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.2));
   }
   &:hover {
-    opacity: 0.8;
+    opacity: 1;
+    background-color: rgba(128, 128, 128, 0.22);
+    transform: scale(1.06);
   }
   &:active {
-    opacity: 0.6;
+    opacity: 0.75;
+    transform: scale(0.94);
   }
 }
 

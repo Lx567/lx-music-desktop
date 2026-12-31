@@ -93,12 +93,12 @@ export default {
 
 .input {
   display: inline-block;
-  border: none;
+  border: 1px solid rgba(128, 128, 128, 0.18);
   border-radius: @form-radius;
-  padding: 7px 8px;
+  padding: 7px 11px;
   color: var(--color-button-font);
   outline: none;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   background-color: var(--color-primary-background);
   font-size: 13.3px;
 
@@ -112,8 +112,13 @@ export default {
     opacity: .4;
   }
 
-  &:hover, &:focus {
+  &:hover {
     background-color: var(--color-primary-background-hover);
+  }
+  &:focus {
+    background-color: var(--color-primary-background-hover);
+    border-color: var(--color-primary-alpha-500);
+    box-shadow: 0 0 0 3px var(--color-primary-alpha-900);
   }
   &:active {
     background-color: var(--color-primary-background-active);

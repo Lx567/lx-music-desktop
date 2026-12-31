@@ -1,3 +1,4 @@
+import { autoSwitchSourceOrNext } from '@renderer/core/music/autoSourceSwitch'
 import { isEmpty, setPause, setPlay, setResource, setStop } from '@renderer/plugins/player'
 import { isPlay, playedList, playInfo, playMusicInfo, tempPlayList, musicInfo as _musicInfo } from '@renderer/store/player/state'
 import {
@@ -134,10 +135,8 @@ export const setMusicUrl = (musicInfo: LX.Music.MusicInfo | LX.Download.ListItem
     if (!url) return
     setResource(url)
   }).catch((err: any) => {
-    console.log(err)
-    setAllStatus(err.message)
-    window.app_event.error()
-    if (appSetting['player.autoSkipOnError']) addDelayNextTimeout()
+    console.log('[PlayerAction] URL fetch failed:', err)
+    void autoSwitchSourceOrNext(musicInfo)
   }).finally(() => {
     if (musicInfo === playMusicInfo.musicInfo) {
       gettingUrlId = ''

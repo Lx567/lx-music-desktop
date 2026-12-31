@@ -5,6 +5,7 @@ dd
   div
     base-btn.btn.gap-left(min @click="handleImportPlayList") {{ $t('setting__backup_part_import_list') }}
     base-btn.btn.gap-left(min @click="handleExportPlayList") {{ $t('setting__backup_part_export_list') }}
+    base-btn.btn.gap-left(min @click="handleSyncCloudPlayList") 云端同步列表
     base-btn.btn.gap-left(min @click="handleImportSetting") {{ $t('setting__backup_part_import_setting') }}
     base-btn.btn.gap-left(min @click="handleExportSetting") {{ $t('setting__backup_part_export_setting') }}
 dd
@@ -43,6 +44,7 @@ import { LIST_IDS } from '@common/constants'
 import { defaultList, loveList, userLists } from '@renderer/store/list/state'
 import { appSetting, updateSetting } from '@renderer/store/setting'
 import migrateSetting from '@common/utils/migrateSetting'
+import { syncPlayListFromCloud } from '@renderer/core/listCloudSync'
 
 
 export default {
@@ -369,7 +371,16 @@ export default {
     //   window.eventHub.off(eventBaseName.set_config, handleUpdateSetting)
     // })
 
+    const handleSyncCloudPlayList = () => {
+      void syncPlayListFromCloud(true).then(res => {
+        void dialog(`云端歌单同步完成：${res.listCount} 个列表（共 ${res.songCount} 首）`)
+      }).catch(err => {
+        void dialog(`云端歌单同步失败：\n${err?.message ?? String(err)}`)
+      })
+    }
+
     return {
+      handleSyncCloudPlayList,
       // currentStting,
       handleExportPlayList,
       handleImportPlayList,

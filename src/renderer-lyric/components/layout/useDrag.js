@@ -1,8 +1,13 @@
+import { sendDesktopLyricInfo } from '@lyric/core/mainWindowChannel'
 import { onMounted, onBeforeUnmount } from '@common/utils/vueTools'
 import { setWindowBounds, setWindowResizeable } from '@lyric/utils/ipc'
 import { isWin } from '@common/utils'
 
 export default () => {
+  let clickStartX = 0
+  let clickStartY = 0
+  let clickStartTime = 0
+  let hasDragged = false
   const winEvent = {
     isMsDown: false,
     msDownX: 0,
@@ -12,6 +17,10 @@ export default () => {
   }
 
   const handleLyricDown = (target, x, y) => {
+    clickStartX = x
+    clickStartY = y
+    clickStartTime = Date.now()
+    hasDragged = false
     winEvent.isMsDown = true
     winEvent.msDownX = x
     winEvent.msDownY = y
@@ -38,6 +47,7 @@ export default () => {
   }
 
   const handleMove = (x, y) => {
+    if (Math.abs(x - clickStartX) > 6 || Math.abs(y - clickStartY) > 6) hasDragged = true
     if (!winEvent.isMsDown) return
     // https://github.com/lyswhut/lx-music-desktop/issues/2244
     if (isWin) {

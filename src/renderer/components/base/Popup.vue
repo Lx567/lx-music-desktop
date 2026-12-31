@@ -116,22 +116,19 @@ onBeforeUnmount(() => {
 
 .popup {
   position: absolute;
-  // top: -100%;
-  // width: 645px;
-  // left: 8px;
-  // margin-top: 12px;
   max-width: 98%;
-  border-radius: 4px;
+  border-radius: 16px;
   background-color: var(--color-content-background);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   opacity: 0;
-  transform: scale(.8);
+  transform: scale(.92);
   transform-origin: 50% 0 0;
-  transition: .16s ease;
+  transition: .2s cubic-bezier(0.22, 1, 0.36, 1);
   transition-property: transform, opacity;
-  max-height: 250px;
-  z-index: 10;
+  max-height: min(460px, calc(100vh - 140px));
+  z-index: 20;
   pointer-events: none;
-  filter: drop-shadow(0px 0px 3px rgba(0, 0, 0, .12));
+  box-shadow: 0 20px 52px rgba(0, 0, 0, .34), 0 4px 14px rgba(0, 0, 0, .16);
   display: flex;
 
   &:before {
@@ -153,7 +150,7 @@ onBeforeUnmount(() => {
   }
 
   &.top {
-    filter: drop-shadow(0px 1px 3px rgba(0, 0, 0, .12));
+    box-shadow: 0 20px 52px rgba(0, 0, 0, .36), 0 4px 14px rgba(0, 0, 0, .18);
     transform-origin: 50% 100% 0;
 
     &:before {
@@ -164,7 +161,7 @@ onBeforeUnmount(() => {
   }
 }
 .list {
-  padding: 10px;
+  padding: 12px;
   box-sizing: border-box;
   // box-shadow: 0 0 4px rgba(0, 0, 0, .2);
 }

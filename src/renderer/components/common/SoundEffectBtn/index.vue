@@ -61,26 +61,32 @@ watch(visible, (visible) => {
   // color: var(--color-button-font);
   justify-content: center;
   align-items: center;
-  transition: color @transition-normal;
+  transition: color @transition-normal, background-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
   background-color: transparent;
   border: none;
-  width: 24px;
+  box-sizing: border-box;
+  width: var(--control-btn-size, 24px);
+  height: var(--control-btn-size, auto);
+  padding: var(--control-btn-padding, 0);
+  border-radius: var(--control-btn-radius, 0);
   display: flex;
   flex-flow: column nowrap;
-  padding: 0;
 
   svg {
     transition: opacity @transition-fast;
-    opacity: .6;
+    opacity: var(--control-btn-icon-opacity, .6);
     filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.2));
   }
   &:hover {
+    background-color: var(--control-btn-hover-bg, transparent);
+    transform: var(--control-btn-hover-scale, none);
     svg {
-      opacity: .9;
+      opacity: .95;
     }
   }
   &:active {
+    transform: var(--control-btn-active-scale, none);
     svg {
       opacity: 1;
     }

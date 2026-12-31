@@ -1,10 +1,10 @@
 import { BrowserWindow, dialog, session } from 'electron'
 import path from 'node:path'
 import { createTaskBarButtons, getWindowSizeInfo } from './utils'
-import { getOSVersion, getPlatform, isLinux, isMac, isWin } from '@common/utils'
+import { getPlatform, isLinux, isWin } from '@common/utils'
 import { getProxy, openDevTools as handleOpenDevTools } from '@main/utils'
 import { mainSend } from '@common/mainIpc'
-import { sendFocus, sendTaskbarButtonClick } from './rendererEvent'
+import { sendFocus, sendMaximizeChange, sendTaskbarButtonClick } from './rendererEvent'
 import { encodePath } from '@common/utils/electron'
 
 let browserWindow: Electron.BrowserWindow | null = null
@@ -40,19 +40,6 @@ const winEvent = () => {
   browserWindow.on('blur', () => {
     global.lx.event_app.main_window_blur()
   })
-  browserWindow.on('enter-full-screen', () => {
-    global.lx.event_app.main_window_fullscreen(true)
-  })
-  browserWindow.on('leave-full-screen', () => {
-    global.lx.event_app.main_window_fullscreen(false)
-
-    // macOS needs here to set resizable to false after exiting full screen
-    if (isMac) {
-      if (browserWindow?.resizable) {
-        browserWindow.setResizable(false)
-      }
-    }
-  })
 
   browserWindow.once('ready-to-show', () => {
     if (!global.envParams.cmdParams.hidden) {
@@ -67,6 +54,12 @@ const winEvent = () => {
 
     // 修复隐藏窗口后再显示时任务栏按钮丢失的问题
     setThumbarButtons()
+  })
+  browserWindow.on('maximize', () => {
+    sendMaximizeChange(true)
+  })
+  browserWindow.on('unmaximize', () => {
+    sendMaximizeChange(false)
   })
   browserWindow.on('hide', () => {
     global.lx.event_app.main_window_hide()
@@ -95,8 +88,10 @@ export const createWindow = () => {
     hasShadow: global.envParams.cmdParams.dt,
     // enableRemoteModule: false,
     // icon: join(global.__static, isWin ? 'icons/256x256.ico' : 'icons/512x512.png'),
-    resizable: false,
-    maximizable: false,
+    resizable: true,
+    maximizable: true,
+    minWidth: 600,
+    minHeight: 400,
     fullscreenable: true,
     roundedCorners: global.envParams.cmdParams.dt,
     show: false,
@@ -120,7 +115,7 @@ export const createWindow = () => {
   browserWindow = new BrowserWindow(options)
 
   const winURL = process.env.NODE_ENV !== 'production' ? 'http://localhost:9080' : `file://${path.join(encodePath(__dirname), 'index.html')}`
-  void browserWindow.loadURL(winURL + `?os=${getPlatform()}&osver=${encodeURIComponent(getOSVersion())}&dt=${global.envParams.cmdParams.dt}&dark=${shouldUseDarkColors}&theme=${encodeURIComponent(JSON.stringify(theme))}`)
+  void browserWindow.loadURL(winURL + `?os=${getPlatform()}&dt=${global.envParams.cmdParams.dt}&dark=${shouldUseDarkColors}&theme=${encodeURIComponent(JSON.stringify(theme))}`)
 
   winEvent()
 
@@ -188,7 +183,11 @@ export const minimize = () => {
 }
 export const maximize = () => {
   if (!browserWindow) return
-  browserWindow.maximize()
+  if (browserWindow.isMaximized()) browserWindow.unmaximize()
+  else browserWindow.maximize()
+}
+export const isMaximized = (): boolean => {
+  return !!browserWindow?.isMaximized()
 }
 export const unmaximize = () => {
   if (!browserWindow) return
@@ -241,17 +240,13 @@ export const toggleDevTools = () => {
 
 export const setFullScreen = (isFullscreen: boolean): boolean => {
   if (!browserWindow) return false
-  // https://github.com/any-listen/any-listen/issues/190
-  // in electron ^41.2.0, windows -dt mode need to set resizable to true before setting full screen
-  if (!!global.envParams.cmdParams.dt || isLinux) {
-    // linux 需要先设置为可调整窗口大小才能全屏
+  if (isLinux) { // linux 需要先设置为可调整窗口大小才能全屏
     if (isFullscreen) {
       browserWindow.setResizable(isFullscreen)
       browserWindow.setFullScreen(isFullscreen)
     } else {
       browserWindow.setFullScreen(isFullscreen)
-      // windows/linux need to set resizable to true after exiting full screen
-      if (!isMac) browserWindow.setResizable(isFullscreen)
+      browserWindow.setResizable(isFullscreen)
     }
   } else {
     browserWindow.setFullScreen(isFullscreen)

@@ -185,6 +185,9 @@ export default {
         case 'play':
           handlePlayMusic(index, true)
           break
+        case 'playLater':
+          handlePlayMusicLater(index, true)
+          break
         case 'start':
           void handleStartTask(index, true)
           break

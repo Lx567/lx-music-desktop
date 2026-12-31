@@ -111,15 +111,17 @@ export default {
 .sliderContent {
   flex: none;
   position: relative;
-  width: 100px;
-  padding: 5px 0;
-  // margin-right: 10px;
+  width: 108px;
+  padding: 6px 0;
   display: flex;
   align-items: center;
-  opacity: .5;
-  transition: opacity @transition-normal;
+  opacity: .72;
+  transition: opacity @transition-fast;
   &:hover {
     opacity: 1;
+    .slider {
+      height: 7px;
+    }
   }
   &.disabled {
     opacity: .3;
@@ -130,17 +132,13 @@ export default {
 }
 
 .slider {
-  // cursor: pointer;
   width: 100%;
   height: 5px;
-  border-radius: 20px;
+  border-radius: 999px;
   overflow: hidden;
-  transition: @transition-normal;
-  transition-property: background-color, opacity;
-  background-color: var(--color-primary-alpha-700);
-  // background-color: #f5f5f5;
+  transition: height 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, opacity 0.2s ease;
+  background-color: rgba(128, 128, 128, 0.26);
   position: relative;
-  // border-radius: @radius-progress-border;
 }
 
 // .muted {

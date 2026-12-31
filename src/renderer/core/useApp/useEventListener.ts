@@ -1,7 +1,9 @@
 import { getFontSizeWithScreen } from '@renderer/utils'
 import {
+  getIsMaximized,
   minWindow,
   onFocus,
+  onMaximizeChange,
   onSettingChanged,
   onThemeChange,
   openDevTools,
@@ -11,6 +13,7 @@ import {
 } from '@renderer/utils/ipc'
 import {
   isFullscreen,
+  isMaximized,
   themeId,
   themeShouldUseDarkColors,
 } from '@renderer/store'
@@ -70,14 +73,15 @@ const handle_selection = (event: LX.KeyDownEevent) => {
 }
 
 export default () => {
-  watch(isFullscreen, val => {
+  watch([isFullscreen, isMaximized], ([val, maximized]) => {
     if (val) {
-      document.documentElement.classList.remove(window.dt ? 'disableTransparent' : 'transparent')
+      document.documentElement.classList.remove(window.dt ? 'disableTransparent' : 'transparent', 'maximized')
       document.documentElement.classList.add('fullscreen')
       document.documentElement.style.fontSize = `${getFontSizeWithScreen(window.screen.width)}px`
     } else {
       document.documentElement.classList.remove('fullscreen')
       document.documentElement.classList.add(window.dt ? 'disableTransparent' : 'transparent')
+      document.documentElement.classList.toggle('maximized', maximized)
       document.documentElement.style.fontSize = `${appSetting['common.fontSize']}px`
     }
   }, {
@@ -106,6 +110,13 @@ export default () => {
 
   const rFocus = onFocus(() => {
     clearDownKeys()
+  })
+
+  const rMaximizeChange = onMaximizeChange(({ params: val }) => {
+    isMaximized.value = val
+  })
+  void getIsMaximized().then(val => {
+    isMaximized.value = val
   })
 
   const rThemeChange = onThemeChange(({ params: setting }) => {
@@ -144,6 +155,7 @@ export default () => {
     document.body.removeEventListener('click', handleBodyClick)
     rSetConfig()
     rFocus()
+    rMaximizeChange()
     rThemeChange()
   })
 }

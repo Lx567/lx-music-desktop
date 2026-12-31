@@ -15,6 +15,7 @@
       </svg>
     </button>
     <common-volume-btn />
+    <common-play-queue-btn />
     <common-toggle-play-mode-btn />
     <common-list-add-modal v-model:show="isShowAddMusicTo" :music-info="playMusicInfo.musicInfo" />
   </div>
@@ -55,12 +56,21 @@ export default {
 @import '@renderer/assets/styles/layout.less';
 
 .controlBtn {
-  padding-left: 20px;
-  padding-right: 10px;
+  --control-btn-size: 32px;
+  --control-btn-padding: 6px;
+  --control-btn-radius: 50%;
+  --control-btn-hover-bg: rgba(128, 128, 128, 0.16);
+  --control-btn-active-bg: var(--color-primary-alpha-850);
+  --control-btn-hover-scale: scale(1.06);
+  --control-btn-active-scale: scale(0.94);
+
+  padding-left: 14px;
+  padding-right: 8px;
   flex: none;
   display: flex;
   flex-flow: row nowrap;
-  gap: 10px;
+  align-items: center;
+  gap: 6px;
 
   button {
     color: var(--color-button-font);
@@ -69,21 +79,20 @@ export default {
 
 .titleBtn {
   flex: none;
-  height: 100%;
-  width: 24px;
-  transition: @transition-fast;
-  transition-property: color, opacity;
-  // color: var(--color-button-font);
+  height: 32px;
+  width: 32px;
+  padding: 6px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  transition: color 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   flex-flow: column nowrap;
   justify-content: center;
   align-items: center;
   background-color: transparent;
   border: none;
-  width: 24px;
-  padding: 0;
 
-  opacity: .6;
+  opacity: .68;
   cursor: pointer;
 
   svg {
@@ -91,9 +100,12 @@ export default {
   }
   &:hover {
     opacity: 1;
+    background-color: rgba(128, 128, 128, 0.16);
+    transform: scale(1.06);
   }
   &:active {
     opacity: 1;
+    transform: scale(0.94);
   }
 }
 
